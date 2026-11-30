@@ -304,39 +304,95 @@
             margin-top: 16px;
         }
         .impressum-content h2 { margin-top: 8px; }
-        /* ---------- readability ---------- */
-        body { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
-        p, li { color: #c9f2e8; text-shadow: none; }
-        .job {
-            margin: 30px 0 8px;
-            padding: 2px 0 2px 14px;
-            border-left: 3px solid var(--neon);
-            line-height: 1.4;
-            max-width: none;
+        /* ---------- typography: self-hosted IBM Plex Mono (SIL OFL) ---------- */
+        @font-face { font-family: "Plex Mono"; font-weight: 400; font-display: swap; src: url("fonts/plex-mono-400.woff2") format("woff2"); }
+        @font-face { font-family: "Plex Mono"; font-weight: 500; font-display: swap; src: url("fonts/plex-mono-500.woff2") format("woff2"); }
+        @font-face { font-family: "Plex Mono"; font-weight: 600; font-display: swap; src: url("fonts/plex-mono-600.woff2") format("woff2"); }
+        body { font-family: "Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
+        h1, h2, strong { font-weight: 600; }
+        h2 { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.95rem; }
+        p, li {
+            color: #c4efe3;
+            text-shadow: 0 0 6px rgba(0, 255, 204, 0.32), 0 0 14px rgba(0, 255, 204, 0.10);
         }
-        .job > span, .job > strong { display: block; }
-        .job-title { font-size: 1.05rem; color: #f0fffb; }
-        .job-org { margin-top: 3px; font-size: 0.9rem; color: var(--neon); }
-        .job-date { margin-top: 2px; font-size: 0.8rem; letter-spacing: 0.05em; color: rgba(0, 255, 204, 0.62); }
-        .job-note { margin-top: 6px; font-size: 0.86rem; color: #c9f2e8; }
-        .job + ul { margin: 12px 0 8px 14px; }
+        h1, .job-title, strong { text-shadow: 0 0 8px rgba(0, 255, 204, 0.45), 0 0 18px rgba(0, 255, 204, 0.15); }
+        .container { box-shadow: 0 0 40px rgba(0, 255, 204, 0.14), inset 0 0 60px rgba(0, 255, 204, 0.05); }
+        /* phosphor bloom */
+        body::after {
+            content: "";
+            position: fixed; inset: 0;
+            z-index: 99;
+            pointer-events: none;
+            mix-blend-mode: screen;
+            background: radial-gradient(ellipse at 50% 40%, rgba(0, 255, 204, 0.07), transparent 70%);
+        }
+        /* ---------- job / education entries: HUD panel ---------- */
+        .job {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            column-gap: 16px;
+            align-items: baseline;
+            margin: 28px 0 6px;
+            padding: 12px 16px 13px;
+            max-width: none;
+            line-height: 1.4;
+            background: linear-gradient(90deg, rgba(0, 255, 204, 0.08), rgba(0, 255, 204, 0.015));
+            border: 1px solid var(--neon-line);
+            border-left: 3px solid var(--neon);
+            border-radius: 2px;
+        }
+        .job-title { grid-column: 1; font-size: 0.98rem; color: #f2fffc; }
+        .job-date {
+            grid-column: 2; grid-row: 1;
+            font-size: 0.76rem; letter-spacing: 0.06em; white-space: nowrap;
+            color: var(--neon);
+        }
+        .job-date::before { content: "[ "; opacity: 0.5; }
+        .job-date::after  { content: " ]"; opacity: 0.5; }
+        .job-org { grid-column: 1 / -1; margin-top: 5px; font-size: 0.84rem; color: rgba(0, 255, 204, 0.78); letter-spacing: 0.02em; }
+        .job-org::before { content: "@ "; opacity: 0.55; }
+        .job-note { grid-column: 1 / -1; margin-top: 8px; font-size: 0.84rem; color: #c4efe3; }
+        .job + ul { margin: 12px 0 10px 4px; }
         ul li {
             position: relative;
-            padding-left: 1.3em;
+            padding-left: 1.5em;
             margin: 8px 0;
             line-height: 1.7;
         }
         ul li::before {
-            content: "\25B8";
+            content: "";
             position: absolute;
-            left: 0;
-            color: var(--neon);
+            left: 0.15em; top: 0.72em;
+            width: 6px; height: 6px;
+            background: var(--neon);
+            box-shadow: 0 0 6px rgba(0, 255, 204, 0.7);
         }
         li > strong:first-child { color: #e6fff9; }
+        /* ---------- CRT: vignette, faint flicker ---------- */
+        body::before {
+            content: "";
+            position: fixed; inset: 0;
+            z-index: 100;
+            pointer-events: none;
+            background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.38) 100%);
+            animation: crtFlicker 6s infinite steps(1, end);
+        }
+        @keyframes crtFlicker {
+            0%, 100% { opacity: 1; }
+            47%      { opacity: 0.94; }
+            48%      { opacity: 1; }
+            83%      { opacity: 0.96; }
+            84%      { opacity: 1; }
+        }
+        @media (max-width: 640px) {
+            .job { grid-template-columns: 1fr; }
+            .job-date { grid-column: 1; grid-row: auto; margin-top: 4px; }
+        }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .container { animation: none; }
             .node-core, .node-halo, .node-bloom, .edge { animation: none; }
+            body::before { animation: none; }
             .nav-block:hover, .nav-block:focus { transform: none; }
         }
         /* ---------- narrow screens: rail folds into a top strip ---------- */
@@ -425,7 +481,7 @@
                     </a>
                 </p>
                 <h2 id="experience">Experience</h2>
-                <p class="job"><strong class="job-title">Technical Lead Predictive Maintenance and AI</strong><span class="job-org">PROFI Engineering Systems AG</span><span class="job-date">(May 2025 – present)</span></p>
+                <p class="job"><strong class="job-title">Technical Lead Predictive Maintenance and AI</strong><span class="job-org">PROFI Engineering Systems AG</span><span class="job-date">May 2025 – present</span></p>
                 <ul>
                     <li>Own technical strategy, architecture, and delivery of AI-driven software products, including PROinfra: predictive maintenance for civil infrastructure such as bridges, roads, and retaining walls.</li>
                     <li>Domain expert for Machine Learning, Computer Vision, and applied AI; lead containerization and orchestration of deployments (Docker, Podman, Kubernetes, OpenShift).</li>
@@ -433,7 +489,7 @@
                     <li>Architected and rolled out a department-wide, spec-driven development workflow for agentic AI with human-supervised review gates, enabling safe and auditable use.</li>
                     <li>Coordinate engineering, product, and business stakeholders; pre-sales and technical consulting for customers and partners; hire and mentor engineering talent.</li>
                 </ul>
-                <p class="job"><strong class="job-title">Research Scientist, Deep Learning &amp; Computer Vision</strong><span class="job-org">Fraunhofer Institute for Computer Graphics Research IGD, Virtual and Augmented Reality</span><span class="job-date">(Apr 2020 – Dec 2024)</span></p>
+                <p class="job"><strong class="job-title">Research Scientist, Deep Learning &amp; Computer Vision</strong><span class="job-org">Fraunhofer Institute for Computer Graphics Research IGD, Virtual and Augmented Reality</span><span class="job-date">Apr 2020 – Dec 2024</span></p>
                 <ul>
                     <li>Applied research and industrial technology transfer: state-of-the-art Computer Vision for object detection, 6D pose estimation, segmentation, and classification.</li>
                     <li>Generative ML models (GANs, encoder-decoder, diffusion), synthetic data pipelines, and domain adaptation for robust AI with limited real data.</li>
@@ -443,7 +499,7 @@
                     <li>Project lead of Fraunhofer-wide research projects and industry collaborations in manufacturing, robotics, AR/VR, automotive, and infrastructure.</li>
                     <li>Supervised student research, contributed to academic teaching, and published peer-reviewed work in Computer Vision, Machine Learning, and 3D Vision.</li>
                 </ul>
-                <p class="job"><strong class="job-title">Student Assistant, Computer Vision</strong><span class="job-org">Fraunhofer Institute for Computer Graphics Research IGD, Virtual and Augmented Reality</span><span class="job-date">(Sept 2018 – Feb 2020)</span></p>
+                <p class="job"><strong class="job-title">Student Assistant, Computer Vision</strong><span class="job-org">Fraunhofer Institute for Computer Graphics Research IGD, Virtual and Augmented Reality</span><span class="job-date">Sept 2018 – Feb 2020</span></p>
                 <ul>
                     <li>Data analysis, continuous integration and testing, Machine Learning, and optimization for Computer Vision and Visual Computing projects.</li>
                     <li>Quality assurance in an Industry 4.0 context in cooperation with Daimler AG.</li>
@@ -473,10 +529,10 @@
                     and <a href="https://orcid.org/0000-0003-0075-1181">ORCID</a>.
                     Published datasets for Machine Learning are on <a href="https://huggingface.co/tpoellabauer">Hugging Face</a>.</p>
                 <h2 id="education">Education</h2>
-                <p class="job"><strong class="job-title">Dr.-Ing., Computer Science</strong><span class="job-org">Technical University of Darmstadt, Interactive Graphics Systems</span><span class="job-date">(Mar 2023 – Jan 2025)</span><span class="job-note">Thesis: <em>Advancing ML Algorithms for Object Localization in Data-Limited Scenarios</em>. Awarded <em>magna cum laude</em>.</span></p>
-                <p class="job"><strong class="job-title">Master of Science in Visual Computing</strong><span class="job-org">Technical University of Darmstadt</span><span class="job-date">(Oct 2017 – Feb 2020)</span></p>
-                <p class="job"><strong class="job-title">Bachelor of Science in Computer Science</strong><span class="job-org">Technical University of Berlin</span><span class="job-date">(Oct 2013 – Sept 2017)</span></p>
-                <p class="job"><strong class="job-title">Matura (Abitur), Electronics &amp; Technical Computer Science</strong><span class="job-org">H&ouml;here Technische Lehranstalt (HTL) Steyr, Austria</span><span class="job-date">(Sept 2007 – Jun 2012)</span></p>
+                <p class="job"><strong class="job-title">Dr.-Ing., Computer Science</strong><span class="job-org">Technical University of Darmstadt, Interactive Graphics Systems</span><span class="job-date">Mar 2023 – Jan 2025</span><span class="job-note">Thesis: <em>Advancing ML Algorithms for Object Localization in Data-Limited Scenarios</em>. Awarded <em>magna cum laude</em>.</span></p>
+                <p class="job"><strong class="job-title">Master of Science in Visual Computing</strong><span class="job-org">Technical University of Darmstadt</span><span class="job-date">Oct 2017 – Feb 2020</span></p>
+                <p class="job"><strong class="job-title">Bachelor of Science in Computer Science</strong><span class="job-org">Technical University of Berlin</span><span class="job-date">Oct 2013 – Sept 2017</span></p>
+                <p class="job"><strong class="job-title">Matura (Abitur), Electronics &amp; Technical Computer Science</strong><span class="job-org">H&ouml;here Technische Lehranstalt (HTL) Steyr, Austria</span><span class="job-date">Sept 2007 – Jun 2012</span></p>
                 <h2 id="skills">Skills</h2>
                 <ul>
                     <li><strong>Expertise</strong><br>

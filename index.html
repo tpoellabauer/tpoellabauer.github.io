@@ -262,7 +262,6 @@
             line-height: 1.65;
             margin: 9px 0;
         }
-        li::before { content: "\2022\00a0"; }
         strong { color: #baffee; }
         div[id] { scroll-margin-top: 22px; }
         .reveal {
@@ -305,6 +304,35 @@
             margin-top: 16px;
         }
         .impressum-content h2 { margin-top: 8px; }
+        /* ---------- readability ---------- */
+        body { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+        p, li { color: #c9f2e8; text-shadow: none; }
+        .job {
+            margin: 30px 0 8px;
+            padding: 2px 0 2px 14px;
+            border-left: 3px solid var(--neon);
+            line-height: 1.4;
+            max-width: none;
+        }
+        .job > span, .job > strong { display: block; }
+        .job-title { font-size: 1.05rem; color: #f0fffb; }
+        .job-org { margin-top: 3px; font-size: 0.9rem; color: var(--neon); }
+        .job-date { margin-top: 2px; font-size: 0.8rem; letter-spacing: 0.05em; color: rgba(0, 255, 204, 0.62); }
+        .job-note { margin-top: 6px; font-size: 0.86rem; color: #c9f2e8; }
+        .job + ul { margin: 12px 0 8px 14px; }
+        ul li {
+            position: relative;
+            padding-left: 1.3em;
+            margin: 8px 0;
+            line-height: 1.7;
+        }
+        ul li::before {
+            content: "\25B8";
+            position: absolute;
+            left: 0;
+            color: var(--neon);
+        }
+        li > strong:first-child { color: #e6fff9; }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .container { animation: none; }
@@ -397,9 +425,7 @@
                     </a>
                 </p>
                 <h2 id="experience">Experience</h2>
-                <p><strong>Technical Lead Predictive Maintenance and AI</strong> <br>
-                    PROFI Engineering Systems AG <br>
-                    (May 2025 – present)</p>
+                <p class="job"><strong class="job-title">Technical Lead Predictive Maintenance and AI</strong><span class="job-org">PROFI Engineering Systems AG</span><span class="job-date">(May 2025 – present)</span></p>
                 <ul>
                     <li>Own technical strategy, architecture, and delivery of AI-driven software products, including PROinfra: predictive maintenance for civil infrastructure such as bridges, roads, and retaining walls.</li>
                     <li>Domain expert for Machine Learning, Computer Vision, and applied AI; lead containerization and orchestration of deployments (Docker, Podman, Kubernetes, OpenShift).</li>
@@ -407,9 +433,7 @@
                     <li>Architected and rolled out a department-wide, spec-driven development workflow for agentic AI with human-supervised review gates, enabling safe and auditable use.</li>
                     <li>Coordinate engineering, product, and business stakeholders; pre-sales and technical consulting for customers and partners; hire and mentor engineering talent.</li>
                 </ul>
-                <p><strong>Research Scientist, Deep Learning &amp; Computer Vision</strong> <br>
-                    Fraunhofer Institute for Computer Graphics Research IGD, Virtual and Augmented Reality <br>
-                    (Apr 2020 – Dec 2024)</p>
+                <p class="job"><strong class="job-title">Research Scientist, Deep Learning &amp; Computer Vision</strong><span class="job-org">Fraunhofer Institute for Computer Graphics Research IGD, Virtual and Augmented Reality</span><span class="job-date">(Apr 2020 – Dec 2024)</span></p>
                 <ul>
                     <li>Applied research and industrial technology transfer: state-of-the-art Computer Vision for object detection, 6D pose estimation, segmentation, and classification.</li>
                     <li>Generative ML models (GANs, encoder-decoder, diffusion), synthetic data pipelines, and domain adaptation for robust AI with limited real data.</li>
@@ -419,9 +443,7 @@
                     <li>Project lead of Fraunhofer-wide research projects and industry collaborations in manufacturing, robotics, AR/VR, automotive, and infrastructure.</li>
                     <li>Supervised student research, contributed to academic teaching, and published peer-reviewed work in Computer Vision, Machine Learning, and 3D Vision.</li>
                 </ul>
-                <p><strong>Student Assistant, Computer Vision</strong> <br>
-                    Fraunhofer Institute for Computer Graphics Research IGD, Virtual and Augmented Reality <br>
-                    (Sept 2018 – Feb 2020)</p>
+                <p class="job"><strong class="job-title">Student Assistant, Computer Vision</strong><span class="job-org">Fraunhofer Institute for Computer Graphics Research IGD, Virtual and Augmented Reality</span><span class="job-date">(Sept 2018 – Feb 2020)</span></p>
                 <ul>
                     <li>Data analysis, continuous integration and testing, Machine Learning, and optimization for Computer Vision and Visual Computing projects.</li>
                     <li>Quality assurance in an Industry 4.0 context in cooperation with Daimler AG.</li>
@@ -451,15 +473,10 @@
                     and <a href="https://orcid.org/0000-0003-0075-1181">ORCID</a>.
                     Published datasets for Machine Learning are on <a href="https://huggingface.co/tpoellabauer">Hugging Face</a>.</p>
                 <h2 id="education">Education</h2>
-                <p><strong>Dr.-Ing., Computer Science</strong> <br>
-                    Technical University of Darmstadt, Interactive Graphics Systems <br> (Mar 2023 – Jan 2025) <br>
-                    Thesis: <em>Advancing ML Algorithms for Object Localization in Data-Limited Scenarios</em>. Awarded <em>magna cum laude</em>.</p>
-                <p><strong>Master of Science in Visual Computing</strong> <br>
-                    Technical University of Darmstadt <br> (Oct 2017 – Feb 2020)</p>
-                <p><strong>Bachelor of Science in Computer Science</strong> <br>
-                    Technical University of Berlin <br> (Oct 2013 – Sept 2017)</p>
-                <p><strong>Matura (Abitur), Electronics &amp; Technical Computer Science</strong> <br>
-                    H&ouml;here Technische Lehranstalt (HTL) Steyr, Austria <br> (Sept 2007 – Jun 2012)</p>
+                <p class="job"><strong class="job-title">Dr.-Ing., Computer Science</strong><span class="job-org">Technical University of Darmstadt, Interactive Graphics Systems</span><span class="job-date">(Mar 2023 – Jan 2025)</span><span class="job-note">Thesis: <em>Advancing ML Algorithms for Object Localization in Data-Limited Scenarios</em>. Awarded <em>magna cum laude</em>.</span></p>
+                <p class="job"><strong class="job-title">Master of Science in Visual Computing</strong><span class="job-org">Technical University of Darmstadt</span><span class="job-date">(Oct 2017 – Feb 2020)</span></p>
+                <p class="job"><strong class="job-title">Bachelor of Science in Computer Science</strong><span class="job-org">Technical University of Berlin</span><span class="job-date">(Oct 2013 – Sept 2017)</span></p>
+                <p class="job"><strong class="job-title">Matura (Abitur), Electronics &amp; Technical Computer Science</strong><span class="job-org">H&ouml;here Technische Lehranstalt (HTL) Steyr, Austria</span><span class="job-date">(Sept 2007 – Jun 2012)</span></p>
                 <h2 id="skills">Skills</h2>
                 <ul>
                     <li><strong>Expertise</strong><br>
